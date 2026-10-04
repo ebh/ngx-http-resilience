@@ -1,4 +1,4 @@
-# Spec: Toolchain upgrade
+  # Spec: Toolchain upgrade
 
 The `toolchain-upgrade/` entry in the [parent spec](../spec.md): bring Angular, Nx, the test tools, Node and the CI actions up to date, and remove the Nx Cloud token committed in `nx.json`.
 
@@ -33,9 +33,10 @@ The `toolchain-upgrade/` entry in the [parent spec](../spec.md): bring Angular, 
 
 ## Parts
 
-- [parked] PR: ngx-http-resilience, remove the Nx Cloud token and runner from `nx.json`
-- [parked] PR: ngx-http-resilience, migrate the workspace and example apps to Angular 22 through `nx migrate`, one major per commit
-- [parked] PR: ngx-http-resilience, move unit tests from Jest to Vitest
-- [parked] PR: ngx-http-resilience, run CI on Node 24 with component tests, a Codecov upload that can't fail CI, and the Angular 20, 21 and 22 compatibility check
-- [parked] PR: ngx-http-resilience, replace `uuid`, declare `rxjs` as a peer, set the peer range to `>=20.0.0` and the version to 2.0.0
-- [parked] PR: ngx-http-resilience, publish through npm trusted publishing on Node 24
+- [planned] `plan-1-ngx-http-resilience-remove-nx-cloud.md` — ngx-http-resilience, remove the Nx Cloud token and runner from `nx.json`
+- [planned] `plan-2-ngx-http-resilience-node-24-in-ci.md` — ngx-http-resilience, add `.nvmrc` (Node 24) and a setup-node step in `ci.yml`
+- [planned] `plan-3-ngx-http-resilience-migrate-to-angular-22.md` — ngx-http-resilience, migrate the workspace and example apps to Angular 22 through `nx migrate`, one major per commit
+- [planned] `plan-4-ngx-http-resilience-jest-to-vitest.md` — ngx-http-resilience, move unit tests from Jest to Vitest
+- [planned] `plan-5-ngx-http-resilience-declare-dependencies-2-0-0.md` — ngx-http-resilience, replace `uuid`, declare `rxjs` as a peer, set the peer range to `>=20.0.0` and the version to 2.0.0
+- [planned] `plan-6-ngx-http-resilience-ci-checks.md` — ngx-http-resilience, run CI with component tests, a Codecov upload that can't fail CI, and the Angular 20, 21 and 22 compatibility check
+- [planned] `plan-7-ngx-http-resilience-npm-trusted-publishing.md` — ngx-http-resilience, publish through npm trusted publishing on Node 24
