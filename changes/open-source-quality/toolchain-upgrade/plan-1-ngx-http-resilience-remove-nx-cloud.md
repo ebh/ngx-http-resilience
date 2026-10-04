@@ -1,7 +1,7 @@
 # Plan: Remove the Nx Cloud token and runner
 
 Repo: ngx-http-resilience. Spec: `spec.md`, PR entry 1.
-PR: <GitHub URL, added once the PR exists>.
+PR: none, merged as commit `ba98045`.
 
 ## Files that change
 - `nx.json` — the default tasks runner switches from `nx-cloud` to Nx's local runner, `nx/tasks-runners/default`. The `accessToken` option is deleted. `cacheableOperations` stays as it is.

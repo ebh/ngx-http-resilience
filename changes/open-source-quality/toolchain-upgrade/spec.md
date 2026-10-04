@@ -33,7 +33,7 @@ The `toolchain-upgrade/` entry in the [parent spec](../spec.md): bring Angular, 
 
 ## Parts
 
-- [planned] `plan-1-ngx-http-resilience-remove-nx-cloud.md` — ngx-http-resilience, remove the Nx Cloud token and runner from `nx.json`
+- [planned] `plan-1-ngx-http-resilience-remove-nx-cloud.md` — none, merged as commit `ba98045` — ngx-http-resilience, remove the Nx Cloud token and runner from `nx.json`
 - [planned] `plan-2-ngx-http-resilience-node-24-in-ci.md` — ngx-http-resilience, add `.nvmrc` (Node 24) and a setup-node step in `ci.yml`
 - [planned] `plan-3-ngx-http-resilience-migrate-to-angular-22.md` — ngx-http-resilience, migrate the workspace and example apps to Angular 22 through `nx migrate`, one major per commit
 - [planned] `plan-4-ngx-http-resilience-jest-to-vitest.md` — ngx-http-resilience, move unit tests from Jest to Vitest
