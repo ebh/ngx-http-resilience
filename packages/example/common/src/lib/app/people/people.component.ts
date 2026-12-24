@@ -3,7 +3,6 @@ import { PersonComponent } from './person.component';
 
 @Component({
   selector: 'nhr-people',
-  standalone: true,
   template: `
     <div class="grid grid-cols-3 grid-rows-2 gap-2 h-full">
       <nhr-person [id]="'1'"></nhr-person>

@@ -8,7 +8,6 @@ import { merge } from 'rxjs';
 import { errors$, fakeBackend, httpEvents$ } from './app.config';
 
 @Component({
-  standalone: true,
   imports: [DashboardComponent],
   selector: 'nhr-root',
   template: `

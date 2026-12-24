@@ -7,7 +7,6 @@ import { merge } from 'rxjs';
 import { visibilityInterceptorService } from './app.config';
 
 @Component({
-  standalone: true,
   imports: [DashboardComponent],
   selector: 'nhr-root',
   template: `

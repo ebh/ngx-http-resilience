@@ -6,7 +6,6 @@ import { LogComponentService } from './log.component.service';
 @UntilDestroy()
 @Component({
   selector: 'nhr-log',
-  standalone: true,
   template: `
     <div class="flex justify-between min-w-fit overflow-auto">
       <table class="table table-xs">

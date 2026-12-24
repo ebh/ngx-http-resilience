@@ -7,7 +7,6 @@ import { PeopleComponent } from '../people/people.component';
 
 @Component({
   selector: 'nhr-dashboard',
-  standalone: true,
   template: `
     <nhr-controls class="w-1/3 h-full pr-2"></nhr-controls>
 

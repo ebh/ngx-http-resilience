@@ -7,7 +7,6 @@ import { StateService } from '../../services/state.service';
 
 @Component({
   selector: 'nhr-controls',
-  standalone: true,
   template: `
     <div class="form-control">
       <label class="label cursor-pointer">

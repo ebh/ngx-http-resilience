@@ -73,6 +73,12 @@
       "rules": {
         "jest/expect-expect": "off"
       }
+    },
+    {
+      "files": ["*.ts"],
+      "rules": {
+        "@angular-eslint/prefer-standalone": "off"
+      }
     }
   ]
 }

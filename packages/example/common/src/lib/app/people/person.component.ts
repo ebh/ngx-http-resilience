@@ -4,7 +4,6 @@ import { PersonComponentService } from './person.component.service';
 
 @Component({
   selector: 'nhr-person',
-  standalone: true,
   template: `
     <div class="p-2 border-2 rounded-lg border-neutral-content  h-full">
       <ng-container *ngIf="person$ | async as person; else loading">
