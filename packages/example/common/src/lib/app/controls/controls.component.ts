@@ -1,4 +1,4 @@
-import { AsyncPipe, JsonPipe, NgClass, NgForOf, NgIf } from '@angular/common';
+import { AsyncPipe, JsonPipe, NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormControl, FormRecord, ReactiveFormsModule } from '@angular/forms';
 import { isNil } from 'lodash';
@@ -45,7 +45,7 @@ import { StateService } from '../../services/state.service';
       <!--      </ng-container>-->
     </div>
   `,
-  imports: [AsyncPipe, NgClass, ReactiveFormsModule, NgForOf, NgIf, JsonPipe],
+  imports: [AsyncPipe, NgClass, ReactiveFormsModule, JsonPipe],
 })
 export class ControlsComponent {
   protected readonly paused = new FormControl<boolean>(false);

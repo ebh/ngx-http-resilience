@@ -1,4 +1,4 @@
-import { AsyncPipe, DecimalPipe, NgClass, NgForOf } from '@angular/common';
+import { AsyncPipe, DecimalPipe, NgClass } from '@angular/common';
 import { Component } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { LogComponentService } from './log.component.service';
@@ -19,18 +19,20 @@ import { LogComponentService } from './log.component.service';
           </tr>
         </thead>
         <tbody>
-          <tr *ngFor="let event of events$ | async">
+          @for (event of events$ | async; track event) {
+          <tr>
             <td>{{ event.method }}</td>
             <td>{{ event.url }}</td>
             <td [ngClass]="event.color">{{ event.type }}</td>
             <td [ngClass]="event.color">{{ event.status }}</td>
             <!--            <td class="text-right">{{ event.duration | number : '0.0' }} ms</td>-->
           </tr>
+          }
         </tbody>
       </table>
     </div>
   `,
-  imports: [NgClass, DecimalPipe, AsyncPipe, NgForOf],
+  imports: [NgClass, DecimalPipe, AsyncPipe],
 })
 export class LogComponent {
   protected readonly events$ = this.componentService.observeEvents();
