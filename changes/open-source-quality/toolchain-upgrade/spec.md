@@ -1,4 +1,4 @@
-  # Spec: Toolchain upgrade
+# Spec: Toolchain upgrade
 
 The `toolchain-upgrade/` entry in the [parent spec](../spec.md): bring Angular, Nx, the test tools, Node and the CI actions up to date, and remove the Nx Cloud token committed in `nx.json`.
 
