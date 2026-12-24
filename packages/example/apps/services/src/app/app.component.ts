@@ -1,4 +1,3 @@
-import { HttpClientModule } from '@angular/common/http';
 import { Component } from '@angular/core';
 import {
   DashboardComponent,
@@ -9,7 +8,7 @@ import { visibilityInterceptorService } from './app.config';
 
 @Component({
   standalone: true,
-  imports: [DashboardComponent, HttpClientModule],
+  imports: [DashboardComponent],
   selector: 'nhr-root',
   template: `
     <div class="h-screen w-screen flex flex-col relative">
