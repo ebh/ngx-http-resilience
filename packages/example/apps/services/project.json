@@ -7,13 +7,12 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@angular/build:application",
+      "outputs": ["{workspaceRoot}/dist/packages/example/apps/services"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/packages/example/apps/services",
         "index": "packages/example/apps/services/src/index.html",
-        "main": "packages/example/apps/services/src/main.ts",
         "polyfills": ["zone.js"],
         "tsConfig": "packages/example/apps/services/tsconfig.app.json",
         "assets": [
@@ -21,7 +20,8 @@
           "packages/example/apps/services/src/assets"
         ],
         "styles": ["packages/example/apps/services/src/styles.css"],
-        "scripts": []
+        "scripts": [],
+        "browser": "packages/example/apps/services/src/main.ts"
       },
       "configurations": {
         "production": {
@@ -37,12 +37,14 @@
               "maximumError": "4kb"
             }
           ],
-          "outputHashing": "all"
+          "outputHashing": "all",
+          "outputPath": {
+            "base": "dist/packages/example/apps/services",
+            "browser": ""
+          }
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
@@ -50,9 +52,12 @@
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
       "options": {
         "port": 4201
       },
@@ -63,13 +68,10 @@
         "development": {
           "buildTarget": "example-apps-services:build:development"
         }
-      },
-      "readyWhen": {
-        "signal": true
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "example-apps-services:build"
       }

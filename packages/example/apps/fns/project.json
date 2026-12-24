@@ -7,13 +7,12 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@angular/build:application",
+      "outputs": ["{workspaceRoot}/dist/packages/example/apps/fns"],
       "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/packages/example/apps/fns",
         "index": "packages/example/apps/fns/src/index.html",
-        "main": "packages/example/apps/fns/src/main.ts",
         "polyfills": ["zone.js"],
         "tsConfig": "packages/example/apps/fns/tsconfig.app.json",
         "assets": [
@@ -21,7 +20,8 @@
           "packages/example/apps/fns/src/assets"
         ],
         "styles": ["packages/example/apps/fns/src/styles.css"],
-        "scripts": []
+        "scripts": [],
+        "browser": "packages/example/apps/fns/src/main.ts"
       },
       "configurations": {
         "production": {
@@ -37,12 +37,14 @@
               "maximumError": "4kb"
             }
           ],
-          "outputHashing": "all"
+          "outputHashing": "all",
+          "outputPath": {
+            "base": "dist/packages/example/apps/fns",
+            "browser": ""
+          }
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
@@ -50,9 +52,12 @@
       }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
       "defaultConfiguration": "development",
       "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
       "options": {
         "port": 4200
       },
@@ -63,13 +68,10 @@
         "development": {
           "buildTarget": "example-apps-fns:build:development"
         }
-      },
-      "readyWhen": {
-        "signal": true
       }
     },
     "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
+      "executor": "@angular/build:extract-i18n",
       "options": {
         "buildTarget": "example-apps-fns:build"
       }

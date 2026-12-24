@@ -11,7 +11,7 @@ import { defineConfig } from 'cypress';
 export default defineConfig({
   component: {
     ...nxComponentTestingPreset(__filename, {
-      buildTarget: 'example-apps-fns:build',
+      buildTarget: 'example-apps-fns:build:development',
     }),
     indexHtmlFile: './cypress/support/component-index.html',
     // Cypress 14+ defaults justInTimeCompile to true (webpack only), which can
