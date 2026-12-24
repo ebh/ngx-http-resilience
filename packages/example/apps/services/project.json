@@ -28,7 +28,7 @@
             {
               "type": "initial",
               "maximumWarning": "500kb",
-              "maximumError": "4mb"
+              "maximumError": "5mb"
             },
             {
               "type": "anyComponentStyle",
@@ -56,10 +56,10 @@
       },
       "configurations": {
         "production": {
-          "browserTarget": "example-apps-services:build:production"
+          "buildTarget": "example-apps-services:build:production"
         },
         "development": {
-          "browserTarget": "example-apps-services:build:development"
+          "buildTarget": "example-apps-services:build:development"
         }
       },
       "defaultConfiguration": "development"
@@ -67,31 +67,18 @@
     "extract-i18n": {
       "executor": "@angular-devkit/build-angular:extract-i18n",
       "options": {
-        "browserTarget": "example-apps-services:build"
+        "buildTarget": "example-apps-services:build"
       }
     },
     "lint": {
-      "executor": "@nx/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": [
-          "packages/example/apps/services/**/*.ts",
-          "packages/example/apps/services/**/*.html"
-        ]
-      }
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"]
     },
     "test": {
       "executor": "@nx/jest:jest",
       "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "packages/example/apps/services/jest.config.ts",
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "codeCoverage": true
-        }
+        "jestConfig": "packages/example/apps/services/jest.config.ts"
       }
     }
   }

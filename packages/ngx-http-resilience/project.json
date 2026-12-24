@@ -31,22 +31,13 @@
       },
       "configurations": {
         "ci": {
-          "ci": true,
-          "codeCoverage": true,
           "coverageReporters": ["clover", "json", "lcov", "text"]
         }
       }
     },
     "lint": {
-      "executor": "@nx/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": [
-          "packages/ngx-http-resilience/**/*.ts",
-          "packages/ngx-http-resilience/**/*.html",
-          "packages/ngx-http-resilience/package.json"
-        ]
-      }
+      "executor": "@nx/eslint:lint",
+      "outputs": ["{options.outputFile}"]
     }
   }
 }
