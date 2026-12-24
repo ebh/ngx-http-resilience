@@ -1,5 +1,5 @@
 import { AsyncPipe, JsonPipe, NgClass } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormRecord, ReactiveFormsModule } from '@angular/forms';
 import { isNil } from 'lodash';
 import { Observable } from 'rxjs';
@@ -45,6 +45,7 @@ import { StateService } from '../../services/state.service';
       <!--      </ng-container>-->
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [AsyncPipe, NgClass, ReactiveFormsModule, JsonPipe],
 })
 export class ControlsComponent {

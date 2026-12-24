@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PeopleService } from '../../services/people.service';
 import { StateService } from '../../services/state.service';
 import { ControlsComponent } from '../controls/controls.component';
@@ -17,6 +17,7 @@ import { PeopleComponent } from '../people/people.component';
     </div>
   `,
   imports: [ControlsComponent, PeopleComponent, LogComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [PeopleService, StateService],
 })
 export class DashboardComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   DashboardComponent,
   LogComponentService,
@@ -20,6 +20,7 @@ import { visibilityInterceptorService } from './app.config';
       <div class="footer footer-center pt-2 text-base-content">Alex Dess</div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [''],
 })
 export class AppComponent {

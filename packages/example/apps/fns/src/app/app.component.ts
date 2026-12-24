@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   DashboardComponent,
   LogComponentService,
@@ -22,6 +22,7 @@ import { errors$, fakeBackend, httpEvents$ } from './app.config';
     </div>
   `,
   styles: [''],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [StateService, LogComponentService],
 })
 export class AppComponent {

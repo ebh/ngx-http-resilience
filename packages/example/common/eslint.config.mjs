@@ -25,6 +25,7 @@ export default [
         { type: 'element', prefix: 'nhr', style: 'kebab-case' },
       ],
       '@angular-eslint/prefer-inject': 'off',
+      '@angular-eslint/prefer-on-push-component-change-detection': 'off',
       '@angular-eslint/prefer-standalone': 'off',
     },
   },

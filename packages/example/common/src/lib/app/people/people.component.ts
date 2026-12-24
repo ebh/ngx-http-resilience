@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PersonComponent } from './person.component';
 
 @Component({
@@ -14,6 +14,7 @@ import { PersonComponent } from './person.component';
       <nhr-person [id]="'6'"></nhr-person>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PersonComponent],
 })
 export class PeopleComponent {}

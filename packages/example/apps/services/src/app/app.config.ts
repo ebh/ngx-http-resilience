@@ -2,6 +2,7 @@ import {
   HTTP_INTERCEPTORS,
   provideHttpClient,
   withInterceptorsFromDi,
+  withXhr,
 } from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
 import { FakeBackendService } from '@ngx-http-resilience/example/common';
@@ -37,7 +38,7 @@ export const httpInterceptorProviders = [
 
 export const appConfig: ApplicationConfig = {
   providers: [
-    provideHttpClient(withInterceptorsFromDi()),
+    provideHttpClient(withXhr(), withInterceptorsFromDi()),
     httpInterceptorProviders,
   ],
 };

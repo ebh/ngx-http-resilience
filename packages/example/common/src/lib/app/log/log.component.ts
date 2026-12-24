@@ -1,5 +1,5 @@
 import { AsyncPipe, DecimalPipe, NgClass } from '@angular/common';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { LogComponentService } from './log.component.service';
 
@@ -32,6 +32,7 @@ import { LogComponentService } from './log.component.service';
       </table>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [NgClass, DecimalPipe, AsyncPipe],
 })
 export class LogComponent {

@@ -1,5 +1,5 @@
 import { AsyncPipe, DatePipe } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
 import { PersonComponentService } from './person.component.service';
 
 @Component({
@@ -20,6 +20,7 @@ import { PersonComponentService } from './person.component.service';
     </div>
   `,
   imports: [AsyncPipe, DatePipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [PersonComponentService],
 })
 export class PersonComponent {
