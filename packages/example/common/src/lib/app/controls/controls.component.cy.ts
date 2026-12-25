@@ -1,17 +1,21 @@
-import * as td from 'testdouble';
 import { FakeBackend } from '../../fake-backend';
 import { StateService } from '../../services/state.service';
 import { ControlsComponent } from './controls.component';
 
 describe(ControlsComponent.name, () => {
-  let fakeBackend: FakeBackend;
-  let stateService: StateService;
-
   beforeEach(() => {
-    fakeBackend = td.object<FakeBackend>();
+    const fakeBackend: FakeBackend = {
+      updateConfig: cy.stub(),
+      activeConfig: () => ({
+        minDelay: 0,
+        maxDelay: 0,
+        errorRate: 0,
+        errorCodes: new Map(),
+      }),
+    };
 
-    stateService = new StateService();
-    stateService.fakeBackend = fakeBackend;
+    const stateService = new StateService();
+    stateService.init(fakeBackend);
 
     cy.mount(ControlsComponent, {
       providers: [{ provide: StateService, useValue: stateService }],
