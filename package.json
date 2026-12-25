@@ -8,7 +8,7 @@
     "test:ci": "npm test -- --configuration=ci",
     "test:component": "npx nx run-many -t component-test --",
     "lint": "npx nx run-many -t lint --parallel=3",
-    "format:check": "npx nx run-many -t format-check --parallel=3"
+    "format:check": "npx nx format:check --all"
   },
   "private": true,
   "dependencies": {
@@ -72,7 +72,6 @@
     "jest-preset-angular": "~13.1.0",
     "ng-packagr": "~16.2.0",
     "nx": "16.7.0",
-    "nx-cloud": "latest",
     "postcss": "^8.4.5",
     "postcss-import": "~14.1.0",
     "postcss-preset-env": "~7.5.0",
