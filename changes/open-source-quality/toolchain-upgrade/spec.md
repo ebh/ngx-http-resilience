@@ -24,7 +24,7 @@ The `toolchain-upgrade/` entry in the [parent spec](../spec.md): bring Angular, 
 
 - No 1.x patch release for the `uuid` fix. Users on Angular 16 to 19 stay on 1.1.0. Publishing doesn't work until trusted publishing is set up, and a 1.x branch would double the release work.
 - The README, CHANGELOG and release notes for 2.0.0 are left to `contributor-docs/`.
-- `CLAUDE.md` and the single check command are left to `agent-workflow/`.
+- `CLAUDE.md` gets only its `All targets` line here. The rest of the file, and having CI run that same command, are left to `agent-workflow/`.
 
 ## Open questions
 

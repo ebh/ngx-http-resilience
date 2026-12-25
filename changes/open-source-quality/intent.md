@@ -4,7 +4,7 @@
 
 The project has been idle since its last commit on 2025-06-23. It is not in a state where an agent, or a new contributor, can make a change and know it is safe.
 
-- The workspace tooling is three Angular majors behind. It runs Angular 16.2 and Nx 16.7. The latest Angular on npm is 22.2.1 (checked 2026-10-04).
+- The workspace tooling is six Angular majors behind. It runs Angular 16.2 and Nx 16.7. The latest Angular on npm is 22.2.1 (checked 2026-10-04).
 - The README is unfinished. The Visibility section has an empty code block, and the Service column of the retry table says `TODO`.
 - There is no CONTRIBUTING, CHANGELOG, SECURITY policy, issue template or Dependabot config.
 - There is no `CLAUDE.md` and no SDLC docs. An agent starts every change knowing nothing about the repo.

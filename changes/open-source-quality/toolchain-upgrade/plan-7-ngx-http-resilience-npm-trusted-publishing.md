@@ -35,7 +35,7 @@ Builds after plan 6. `publish.yml` still runs on Node 16 and authenticates with 
 
 ## Risks
 
-- Trusted publishing needs npm 11.5.1 or later. Every current Node 24 release ships with a newer npm, and `.nvmrc` holds `24` so CI takes the newest. If the run's npm is older, add a step that installs the latest npm before publish.
+- Trusted publishing needs npm 11.5.1 or later. Every current Node 24 release ships with a newer npm, and `.nvmrc` holds `24` so CI takes a current one. If the run's npm is older, add a step that installs the latest npm before publish.
 - The `repository` URL must match the GitHub repo exactly, or npm rejects the publish with a provenance error. Step 2 checks the built `package.json`, and step 6's run is the real test.
 - The `2.0.0-rc.0` bump in step 6 is a separate small change after this PR. If it is forgotten, the tag check in the workflow fails the run, which is the check doing its job.
 

@@ -34,7 +34,7 @@ PR: none, merged as commit `ba98045`.
 
 ## Proof
 
-- Lint and test pass for all 4 Nx projects and build passes for the 3 that have a build target, same as the baseline. `format-check` runs for 0 projects, also as at the baseline.
+- Lint and test pass for all 4 Nx projects and build passes for the 3 that have a build target, same as the baseline. `npm run format:check` passes. At the baseline it ran a target no project had, so it checked nothing.
 - A second run of the same targets reports results read from the local cache, which shows caching still works without Nx Cloud.
 - The Nx output shows no Nx Cloud messages or links.
 - Checked by hand: the token no longer works in the Nx Cloud workspace.

@@ -20,7 +20,7 @@ CI has no setup-node step today, so it runs on whatever Node the GitHub runner s
 
 ## Decisions
 
-- `.nvmrc` holds the major only, `24`, so CI takes the newest Node 24 release on every run. Pinning an exact version was rejected because it needs a bump for every security release, and Angular 22's floor of 24.15 is met by any current 24.
+- `.nvmrc` holds the major only, `24`, so CI takes a current Node 24 release without a bump here. `setup-node` prefers a 24.x already on the runner, which can be slightly behind the newest. Pinning an exact version was rejected because it needs a bump for every security release, and Angular 22's floor of 24.15 is met by any current 24.
 - Only `ci.yml` changes. `publish.yml` moves to Node 24 in the trusted-publishing PR, which rewrites that file anyway. `example.yml` is left alone because the Vercel deploy is still an open question in the spec.
 - setup-node also caches npm's download folder, keyed on `package-lock.json`. It is one extra line, and it makes every `npm ci` faster.
 
