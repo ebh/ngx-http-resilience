@@ -19,7 +19,12 @@
         "packages/example/common/src/index.ts"
       ],
       "ngx-http-resilience": ["packages/ngx-http-resilience/src/index.ts"]
-    }
+    },
+    "strict": false,
+    "noUncheckedSideEffectImports": false,
+    "types": ["*"],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
   },
   "exclude": ["node_modules", "tmp"]
 }

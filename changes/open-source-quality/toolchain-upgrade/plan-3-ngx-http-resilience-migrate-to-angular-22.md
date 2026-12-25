@@ -3,7 +3,7 @@
 Repo: ngx-http-resilience. Spec: `spec.md`, PR entry 3.
 PR: <GitHub URL, added once the PR exists>.
 
-Builds after PR 1 (Nx Cloud removal) and PR 2 (Node 24 in CI). Starts from Nx 16.7 and Angular 16.2.
+Builds after PR 1 (Nx Cloud removal), PR 2 (Node 24 in CI) and the PR that repairs the Cypress component tests, which failed at the baseline. Starts from Nx 16.7 and Angular 16.2.
 
 ## Files that change
 
@@ -44,6 +44,7 @@ Builds after PR 1 (Nx Cloud removal) and PR 2 (Node 24 in CI). Starts from Nx 16
    5. Nx 21, which brings Angular 20.
    6. Nx 22, which brings Angular 21.
    7. Nx 23, at least 23.1, which brings Angular 22.
+   8. Nx 24, with Angular staying on 22.
 3. Move ESLint to flat config in its own commit, at the first step that needs ESLint 9. Use Nx's `@nx/eslint:convert-to-flat-config` generator, and swap `eslint-plugin-rxjs` for `eslint-plugin-rxjs-x` in the same commit.
 4. Check that the Cypress component tests run with the example apps on the `application` builder. Try it on a scratch copy of one app's build target first.
 5. If they do, move both example apps to the `application` builder in its own commit, using Nx's `convert-to-application-executor`. If they don't, keep the `browser` builder and tell the user, since plan 4 then falls back to the Analog plugin.
@@ -51,7 +52,7 @@ Builds after PR 1 (Nx Cloud removal) and PR 2 (Node 24 in CI). Starts from Nx 16
 
 ## Decisions
 
-- One commit per Nx major, seven in all. Angular moves in the Nx steps that bring it. One commit per Angular major was rejected, because Nx advises against skipping its own majors, and Nx 18 brings no Angular change.
+- One commit per Nx major, eight in all. Angular moves in the Nx steps that bring it. One commit per Angular major was rejected, because Nx advises against skipping its own majors, and Nx 18 brings no Angular change.
 - Only the migrations Nx and Angular run by default are applied. Optional ones are declined, such as the control-flow syntax, signal inputs and `inject()` migrations. They change code style, not compatibility, and would bloat the diff.
 - `eslint-plugin-rxjs` is replaced with `eslint-plugin-rxjs-x`, a maintained fork with the same rule names. The original has had no release for years and doesn't load under ESLint 9 or typescript-eslint 8. Dropping the RxJS rules was rejected because the library is built on RxJS.
 - The example apps move to the `application` builder as the migration's last step, if the Cypress component tests run on it. Angular's own Vitest runner, which plan 4 uses, only works with that builder. Keeping the webpack `browser` builder was rejected for that reason. It stays only as the fallback when Cypress fails on the new builder.
@@ -66,7 +67,7 @@ Builds after PR 1 (Nx Cloud removal) and PR 2 (Node 24 in CI). Starts from Nx 16
 
 ## Proof
 
-- Lint, test, build and component-test pass for every project after each of the seven commits, the ESLint commit and the builder commit.
-- `npm ls @angular/core nx typescript` shows Angular 22, Nx 23 and TypeScript 6.
+- Lint, test, build and component-test pass for every project after each of the eight commits, the ESLint commit and the builder commit.
+- `npm ls @angular/core nx typescript` shows Angular 22, Nx 24 and TypeScript 6.
 - The built library in `dist/packages/ngx-http-resilience` still exports the same symbols from its entry point. Check this by comparing its `index.d.ts` with the baseline build.
 - Checked by hand: both example apps serve, and their resilience demos (retry, circuit breaker, logging) behave as they did on Angular 16.

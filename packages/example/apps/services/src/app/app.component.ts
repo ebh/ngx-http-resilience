@@ -1,5 +1,4 @@
-import { HttpClientModule } from '@angular/common/http';
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import {
   DashboardComponent,
   LogComponentService,
@@ -8,8 +7,7 @@ import { merge } from 'rxjs';
 import { visibilityInterceptorService } from './app.config';
 
 @Component({
-  standalone: true,
-  imports: [DashboardComponent, HttpClientModule],
+  imports: [DashboardComponent],
   selector: 'nhr-root',
   template: `
     <div class="h-screen w-screen flex flex-col relative">
@@ -22,6 +20,7 @@ import { visibilityInterceptorService } from './app.config';
       <div class="footer footer-center pt-2 text-base-content">Alex Dess</div>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   styles: [''],
 })
 export class AppComponent {

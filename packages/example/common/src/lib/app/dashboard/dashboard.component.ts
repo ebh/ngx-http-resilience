@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PeopleService } from '../../services/people.service';
 import { StateService } from '../../services/state.service';
 import { ControlsComponent } from '../controls/controls.component';
@@ -7,7 +7,6 @@ import { PeopleComponent } from '../people/people.component';
 
 @Component({
   selector: 'nhr-dashboard',
-  standalone: true,
   template: `
     <nhr-controls class="w-1/3 h-full pr-2"></nhr-controls>
 
@@ -18,6 +17,7 @@ import { PeopleComponent } from '../people/people.component';
     </div>
   `,
   imports: [ControlsComponent, PeopleComponent, LogComponent],
+  changeDetection: ChangeDetectionStrategy.Eager,
   providers: [PeopleService, StateService],
 })
 export class DashboardComponent {

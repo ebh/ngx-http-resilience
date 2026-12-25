@@ -1,5 +1,5 @@
-import { AsyncPipe, JsonPipe, NgClass, NgForOf, NgIf } from '@angular/common';
-import { Component } from '@angular/core';
+import { AsyncPipe, JsonPipe, NgClass } from '@angular/common';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { FormControl, FormRecord, ReactiveFormsModule } from '@angular/forms';
 import { isNil } from 'lodash';
 import { Observable } from 'rxjs';
@@ -7,7 +7,6 @@ import { StateService } from '../../services/state.service';
 
 @Component({
   selector: 'nhr-controls',
-  standalone: true,
   template: `
     <div class="form-control">
       <label class="label cursor-pointer">
@@ -46,7 +45,8 @@ import { StateService } from '../../services/state.service';
       <!--      </ng-container>-->
     </div>
   `,
-  imports: [AsyncPipe, NgClass, ReactiveFormsModule, NgForOf, NgIf, JsonPipe],
+  changeDetection: ChangeDetectionStrategy.Eager,
+  imports: [AsyncPipe, NgClass, ReactiveFormsModule, JsonPipe],
 })
 export class ControlsComponent {
   protected readonly paused = new FormControl<boolean>(false);

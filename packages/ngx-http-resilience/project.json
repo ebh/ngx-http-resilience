@@ -3,49 +3,33 @@
   "$schema": "../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "packages/ngx-http-resilience/src",
   "prefix": "ngx-http-resilience",
-  "tags": [],
   "projectType": "library",
+  "tags": [],
   "targets": {
     "build": {
       "executor": "@nx/angular:package",
       "outputs": ["{workspaceRoot}/dist/{projectRoot}"],
+      "defaultConfiguration": "production",
       "options": {
-        "project": "packages/ngx-http-resilience/ng-package.json"
+        "project": "packages/ngx-http-resilience/ng-package.json",
+        "tsConfig": "packages/ngx-http-resilience/tsconfig.lib.json"
       },
       "configurations": {
         "production": {
           "tsConfig": "packages/ngx-http-resilience/tsconfig.lib.prod.json"
         },
-        "development": {
-          "tsConfig": "packages/ngx-http-resilience/tsconfig.lib.json"
-        }
-      },
-      "defaultConfiguration": "production"
+        "development": {}
+      }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "packages/ngx-http-resilience/jest.config.ts",
         "passWithNoTests": false
       },
       "configurations": {
         "ci": {
           "ci": true,
-          "codeCoverage": true,
-          "coverageReporters": ["clover", "json", "lcov", "text"]
+          "coverage": true
         }
-      }
-    },
-    "lint": {
-      "executor": "@nx/linter:eslint",
-      "outputs": ["{options.outputFile}"],
-      "options": {
-        "lintFilePatterns": [
-          "packages/ngx-http-resilience/**/*.ts",
-          "packages/ngx-http-resilience/**/*.html",
-          "packages/ngx-http-resilience/package.json"
-        ]
       }
     }
   }

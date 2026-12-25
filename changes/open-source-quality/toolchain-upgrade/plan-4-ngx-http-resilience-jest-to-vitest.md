@@ -3,7 +3,7 @@
 Repo: ngx-http-resilience. Spec: `spec.md`, PR entry 4.
 PR: <GitHub URL, added once the PR exists>.
 
-Builds after plan 3, which leaves the workspace on Angular 22 and Nx 23, the example apps on the `application` builder, and ESLint on flat config.
+Builds after plan 3, which leaves the workspace on Angular 22 and Nx 24, the example apps on the `application` builder, and ESLint on flat config.
 
 ## Files that change
 

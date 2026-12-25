@@ -1,9 +1,9 @@
-/* eslint-disable */
-export default {
+module.exports = {
   displayName: 'ngx-http-resilience',
   preset: '../../jest.preset.js',
   setupFilesAfterEnv: ['<rootDir>/src/test-setup.ts'],
   coverageDirectory: '../../coverage/packages/ngx-http-resilience',
+  coverageReporters: ['clover', 'json', 'lcov', 'text'],
   transform: {
     '^.+\\.(ts|mjs|js|html)$': [
       'jest-preset-angular',

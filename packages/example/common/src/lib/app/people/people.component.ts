@@ -1,9 +1,8 @@
-import { Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { PersonComponent } from './person.component';
 
 @Component({
   selector: 'nhr-people',
-  standalone: true,
   template: `
     <div class="grid grid-cols-3 grid-rows-2 gap-2 h-full">
       <nhr-person [id]="'1'"></nhr-person>
@@ -15,6 +14,7 @@ import { PersonComponent } from './person.component';
       <nhr-person [id]="'6'"></nhr-person>
     </div>
   `,
+  changeDetection: ChangeDetectionStrategy.Eager,
   imports: [PersonComponent],
 })
 export class PeopleComponent {}

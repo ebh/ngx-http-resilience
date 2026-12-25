@@ -7,12 +7,12 @@
   "tags": [],
   "targets": {
     "build": {
-      "executor": "@angular-devkit/build-angular:browser",
-      "outputs": ["{options.outputPath}"],
+      "executor": "@angular/build:application",
+      "outputs": ["{workspaceRoot}/dist/packages/example/apps/fns"],
+      "defaultConfiguration": "production",
       "options": {
         "outputPath": "dist/packages/example/apps/fns",
         "index": "packages/example/apps/fns/src/index.html",
-        "main": "packages/example/apps/fns/src/main.ts",
         "polyfills": ["zone.js"],
         "tsConfig": "packages/example/apps/fns/tsconfig.app.json",
         "assets": [
@@ -20,7 +20,8 @@
           "packages/example/apps/fns/src/assets"
         ],
         "styles": ["packages/example/apps/fns/src/styles.css"],
-        "scripts": []
+        "scripts": [],
+        "browser": "packages/example/apps/fns/src/main.ts"
       },
       "configurations": {
         "production": {
@@ -28,7 +29,7 @@
             {
               "type": "initial",
               "maximumWarning": "500kb",
-              "maximumError": "4mb"
+              "maximumError": "5mb"
             },
             {
               "type": "anyComponentStyle",
@@ -36,61 +37,53 @@
               "maximumError": "4kb"
             }
           ],
-          "outputHashing": "all"
+          "outputHashing": "all",
+          "outputPath": {
+            "base": "dist/packages/example/apps/fns",
+            "browser": ""
+          }
         },
         "development": {
-          "buildOptimizer": false,
           "optimization": false,
-          "vendorChunk": true,
           "extractLicenses": false,
           "sourceMap": true,
           "namedChunks": true
         }
-      },
-      "defaultConfiguration": "production"
+      }
     },
     "serve": {
-      "executor": "@angular-devkit/build-angular:dev-server",
+      "executor": "@angular/build:dev-server",
+      "defaultConfiguration": "development",
+      "continuous": true,
+      "readyWhen": {
+        "signal": true
+      },
       "options": {
         "port": 4200
       },
       "configurations": {
         "production": {
-          "browserTarget": "example-apps-fns:build:production"
+          "buildTarget": "example-apps-fns:build:production"
         },
         "development": {
-          "browserTarget": "example-apps-fns:build:development"
+          "buildTarget": "example-apps-fns:build:development"
         }
-      },
-      "defaultConfiguration": "development"
-    },
-    "extract-i18n": {
-      "executor": "@angular-devkit/build-angular:extract-i18n",
-      "options": {
-        "browserTarget": "example-apps-fns:build"
       }
     },
-    "lint": {
-      "executor": "@nx/linter:eslint",
-      "outputs": ["{options.outputFile}"],
+    "extract-i18n": {
+      "executor": "@angular/build:extract-i18n",
       "options": {
-        "lintFilePatterns": [
-          "packages/example/apps/fns/**/*.ts",
-          "packages/example/apps/fns/**/*.html"
-        ]
+        "buildTarget": "example-apps-fns:build"
       }
     },
     "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
       "options": {
-        "jestConfig": "packages/example/apps/fns/jest.config.ts",
         "passWithNoTests": true
       },
       "configurations": {
         "ci": {
           "ci": true,
-          "codeCoverage": true
+          "coverage": true
         }
       }
     }

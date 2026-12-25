@@ -1,4 +1,8 @@
-import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import {
+  provideHttpClient,
+  withInterceptors,
+  withXhr,
+} from '@angular/common/http';
 import { ApplicationConfig } from '@angular/core';
 import { createFakeBackendFn } from '@ngx-http-resilience/example/common';
 import {
@@ -22,6 +26,7 @@ const visibilityInterceptor = createHttpVisibilityInterceptorFn({
 export const appConfig: ApplicationConfig = {
   providers: [
     provideHttpClient(
+      withXhr(),
       withInterceptors([visibilityInterceptor, fakeBackend.interceptor])
     ),
   ],
