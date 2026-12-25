@@ -1,4 +1,3 @@
-/* eslint-disable */
 module.exports = {
   displayName: 'example-apps-fns',
   preset: '../../../../jest.preset.js',

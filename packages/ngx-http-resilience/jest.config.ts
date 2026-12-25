@@ -1,4 +1,3 @@
-/* eslint-disable */
 module.exports = {
   displayName: 'ngx-http-resilience',
   preset: '../../jest.preset.js',

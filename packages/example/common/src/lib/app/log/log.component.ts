@@ -1,4 +1,4 @@
-import { AsyncPipe, DecimalPipe, NgClass } from '@angular/common';
+import { AsyncPipe, NgClass } from '@angular/common';
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { UntilDestroy } from '@ngneat/until-destroy';
 import { LogComponentService } from './log.component.service';
@@ -25,7 +25,6 @@ import { LogComponentService } from './log.component.service';
             <td>{{ event.url }}</td>
             <td [ngClass]="event.color">{{ event.type }}</td>
             <td [ngClass]="event.color">{{ event.status }}</td>
-            <!--            <td class="text-right">{{ event.duration | number : '0.0' }} ms</td>-->
           </tr>
           }
         </tbody>
@@ -33,7 +32,7 @@ import { LogComponentService } from './log.component.service';
     </div>
   `,
   changeDetection: ChangeDetectionStrategy.Eager,
-  imports: [NgClass, DecimalPipe, AsyncPipe],
+  imports: [NgClass, AsyncPipe],
 })
 export class LogComponent {
   protected readonly events$ = this.componentService.observeEvents();

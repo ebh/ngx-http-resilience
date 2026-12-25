@@ -20,12 +20,6 @@
     "component-test": {
       "options": {
         "config-file": "./cypress.config.ts"
-      },
-      "configurations": {
-        "watch": {
-          "headed": true,
-          "no-exit": true
-        }
       }
     }
   }
